@@ -236,7 +236,7 @@ body:has(#site-header nav:not(nav.closed)) {
       var(--c-background)
     );
 
-    border-radius: 0 0 10px 10px;
+    border-radius: 0 0 5px 5px;
 
     &:has(a:hover),
     &:has(a:focus-visible) {
