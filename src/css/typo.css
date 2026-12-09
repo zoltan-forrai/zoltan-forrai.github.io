@@ -1,0 +1,257 @@
+/* ===== Variables ===== */
+
+:root {
+  --c-blue: light-dark(hsl(220, 100%, 40%), hsl(210, 100%, 55%));
+  --c-purple-link: light-dark(hsl(270, 80%, 50%), hsl(270, 60%, 57%));
+  --c-purple-link-hover: light-dark(hsl(270, 100%, 60%), hsl(270, 60%, 65%));
+}
+
+/* ===== Links ===== */
+
+#trivium a,
+article a:not(#deck a),
+.literature a:not(mark a) {
+  &:link {
+    color: var(--c-blue);
+  }
+
+  &:link::selection {
+    color: var(--c-blue);
+  }
+
+  &:hover {
+    color: hsl(from var(--c-blue) h s calc(l + 10));
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+
+    &::selection {
+      color: hsl(from var(--c-blue) h s calc(l + 10));
+    }
+  }
+
+  &:visited {
+    color: var(--c-purple-link);
+
+    &::selection {
+      color: light-dark(hsl(270, 80%, 55%), hsl(270, 60%, 60%));
+    }
+
+    &:hover {
+      color: var(--c-purple-link-hover);
+
+      &::selection {
+        color: var(--c-purple-link-hover);
+      }
+    }
+  }
+
+  &:any-link:focus-visible,
+  &:any-link:focus-visible::selection {
+    outline: none;
+    color: orange;
+    text-decoration: underline;
+  }
+
+  *,
+  *::selection {
+    color: inherit;
+  }
+}
+
+.cv-link::before {
+  content: "";
+  display: inline-block;
+  width: 1.2rem;
+  height: 1.2rem;
+  vertical-align: middle;
+  transform: translateY(-5px);
+  background-color: currentColor;
+  mask-image: url("/src/assets/svg/icons/icon-scroll-text.svg");
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+/* External-link icon */
+article a:not(#deck a)[target="_blank"] {
+  &::after {
+    content: "";
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    margin-bottom: 4px;
+    margin-left: 0.1em;
+    vertical-align: text-bottom;
+    font-size: 1.4rem;
+    background-color: var(--c-text);
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6'/><path d='m21 3-9 9'/><path d='M15 3h6v6'/></svg>")
+      no-repeat center / contain;
+  }
+
+  &:focus-visible::after {
+    background-color: orange;
+  }
+}
+
+/* ===== Base text ===== */
+
+article {
+  max-inline-size: 73ch;
+  font-size: 1.3rem;
+}
+
+footer {
+  font-family: "Special Elite";
+  font-size: 1rem;
+  text-align: center;
+  color: light-dark(var(--c-g-65), var(--c-g-50));
+}
+
+hr {
+  margin-block: 1rem;
+  border-top: 1px solid light-dark(var(--c-g-65), var(--c-g-50));
+}
+
+p {
+  line-height: 1.5;
+
+  & + p {
+    margin-top: 1.5rem;
+  }
+}
+
+h1,
+h2,
+h3 {
+  color: light-dark(var(--c-g-65), var(--c-g-60));
+}
+
+h1 {
+  margin-block: 1rem 2rem;
+  font-size: clamp(3rem, 10vw, 4rem);
+
+  &.small-h1 {
+    font-size: clamp(2rem, 5vw, 3.34rem);
+  }
+}
+
+h2 {
+  margin-block: 2.5rem 1rem;
+  font-size: clamp(2rem, 7vw, 2.8rem);
+
+  &.small-h2 {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+  }
+}
+
+h3 {
+  margin-block: 2.5rem 1rem;
+  font-size: clamp(1.6rem, 5vw, 1.8rem);
+}
+
+ul {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+li {
+  line-height: 1.5;
+}
+
+ul li::marker {
+  content: "◈ ";
+  color: light-dark(var(--c-g-65), var(--c-g-55));
+  font-family: "Cochin LT Std" !important;
+}
+
+i {
+  font-style: oblique 15deg;
+}
+
+strong,
+b {
+  &:is(#light &) {
+    color: light-dark(var(--c-g-65), var(--c-g-60));
+  }
+}
+
+code {
+  font-family: "JetBrains Mono";
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+kbd {
+  padding: 0 0.25rem;
+  border: var(--border-light);
+  border-radius: 5px;
+  font-family: "Departure Mono";
+  color: var(--c-purple-l);
+  background-color: light-dark(hsla(0, 0%, 0%, 0.1), hsla(0, 0%, 100%, 0.1));
+}
+
+.center {
+  text-align: center;
+}
+
+.emoticon {
+  font-family: "JetBrains Mono";
+  color: light-dark(orangered, orange);
+}
+
+/* ===== Font classes ===== */
+
+.Alagard {
+  font-family: "Alagard";
+}
+
+.Cochin {
+  font-family: "Cochin LT Std";
+}
+
+.Departure {
+  font-family: "Departure Mono";
+}
+
+.JetBrains {
+  font-family: "JetBrains Mono";
+}
+
+.JohnDoe {
+  font-family: "JohnDoe";
+}
+
+.Kyrios {
+  font-family: "AT Kyrios Standard";
+
+  &.text {
+    font-family: "AT Kyrios Text";
+  }
+
+  &.display {
+    font-family: "AT Kyrios Display";
+  }
+}
+
+.Luminari {
+  font-family: "Luminari";
+}
+
+.Newgrounds {
+  font-family: "Newgrounds Font";
+}
+
+.Palatino {
+  font-family: "Palatino";
+}
+
+.Special {
+  font-family: "Special Elite";
+}
+
+.Trattatello {
+  font-family: "Trattatello";
+}
+
+.Unifraktur {
+  font-family: "UnifrakturCook";
+}

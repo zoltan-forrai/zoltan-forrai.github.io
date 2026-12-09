@@ -11,8 +11,8 @@ const imgLight =
 const imgDark =
   "https://spotify-github-profile.kittinanx.com/api/view?uid=11160815676&cover_image=true&theme=spotify-embed&show_offline=false&background_color=121212&interchange=false&profanity=false&hide_remaster=true&bar_color=53b14f&bar_color_cover=false&mode=dark";
 
-const placeholderLight = "/assets/media/content/musicplayer-img-l.png";
-const placeholderDark = "/assets/media/content/musicplayer-img-d.png";
+const placeholderLight = "/src/assets/img/musicplayer-img-l.png";
+const placeholderDark = "/src/assets/img/musicplayer-img-d.png";
 
 const placeholderImgLight = document.createElement("img");
 placeholderImgLight.src = placeholderLight;

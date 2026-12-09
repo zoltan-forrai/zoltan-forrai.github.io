@@ -1,0 +1,234 @@
+/* ===== Page layout ===== */
+
+main {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: calc(100vh - 61px);
+  border: var(--border-light);
+  border-radius: 10px;
+  background-color: var(--c-page);
+  user-select: text;
+
+}
+
+article {
+  margin-inline: auto;
+  padding: 2rem min(12px, 4%);
+}
+
+article,
+article * {
+  user-select: text;
+}
+
+@media (min-width: 700px) {
+  main {
+    height: auto;
+    min-height: calc(100vh - 91px);
+  }
+}
+
+/* ===== Flap ===== */
+
+.flap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.flap > img {
+  width: 400px;
+  min-width: 100%;
+  max-width: 100%;
+  border: var(--border-light-b);
+  border-radius: 10px;
+
+  &:is(#light &) {
+    filter: brightness(1.2) contrast(0.8) sepia(0.1) hue-rotate(240deg);
+  }
+}
+
+@media (min-width: 900px) {
+  .flap > img {
+    max-width: 49vh;
+  }
+
+  .flap:has(#music-player) {
+    position: sticky;
+    top: 86px;
+    width: clamp(300px, 35vw, 370px);
+    height: calc(100vh - 91px);
+  }
+}
+
+/* ===== Aside box ===== */
+
+.aside-box {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 1rem 1rem 0;
+  border: var(--border-light);
+  border-radius: 10px;
+  background-color: var(--c-page);
+  text-align: center;
+}
+
+.aside-box:has(> p) {
+  justify-content: unset;
+}
+
+.aside-box:has(#gallery) {
+  overflow-y: scroll;
+}
+
+.aside-box > p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  margin-bottom: 0.25rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 5px;
+  font-family: "JetBrains Mono";
+  font-size: 1.1rem;
+  line-height: 1.4;
+  text-align: left;
+  hyphens: auto;
+  color: var(--c-text);
+  background-color: light-dark(rgba(0, 0, 0, 0.075), rgba(0, 0, 0, 0.25));
+}
+
+.cta-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  text-align: center;
+}
+
+/* ===== Social links ===== */
+
+.svg-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 90%;
+  scale: 0.75;
+}
+
+.svg-links a img {
+  filter: drop-shadow(2px 2px 4px hsla(0, 0%, 0%, 0.7)) saturate(0)
+    brightness(0.85);
+
+  &:is(#light &) {
+    filter: drop-shadow(2px 2px 4px hsla(0, 0%, 0%, 0.7)) saturate(0)
+      brightness(1.2);
+  }
+}
+
+.svg-links a:focus-visible {
+  outline: none;
+}
+
+.svg-links a:hover img,
+.svg-links a:focus-visible img {
+  filter: drop-shadow(2px 2px 4px hsla(0, 0%, 0%, 0.7)) saturate(1)
+    brightness(1);
+
+  &:is(#light &) {
+    filter: drop-shadow(2px 2px 4px hsla(0, 0%, 0%, 0.7)) saturate(1)
+      brightness(0.9);
+  }
+
+  &:active {
+    transform: scale(0.9);
+  }
+}
+
+/* Keep after :active above so the tilt wins on keyboard focus */
+.svg-links a:nth-of-type(1):focus-visible img {
+  transform: rotate(-10deg) scale(1.2);
+}
+
+.svg-links a:nth-of-type(2):focus-visible img {
+  transform: rotate(-15deg) scale(1.2);
+}
+
+.svg-links a:nth-of-type(3):focus-visible img {
+  transform: rotate(10deg) scale(1.2);
+}
+
+.svg-links a:nth-of-type(4):focus-visible img {
+  transform: rotate(-30deg) scale(1.2);
+}
+
+/* ===== Music player ===== */
+
+#music-player {
+  position: relative;
+  display: block;
+  flex-shrink: 0; /* needed for height */
+  aspect-ratio: 3 / 1; /* needed for height */
+  margin: 0;
+  overflow: hidden;
+  border: var(--border-light);
+  border-radius: 10px;
+  background-color: var(--c-page);
+
+  &:focus-within {
+    outline: 2px solid orange;
+  }
+}
+
+#music-player img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+#music-player .light-music {
+  display: none;
+  mix-blend-mode: multiply;
+}
+
+#light {
+  #music-player .light-music {
+    display: block;
+  }
+
+  #music-player .dark-music {
+    display: none;
+  }
+}
+
+/* Safari-only workaround */
+@supports (background: -webkit-named-image(i)) {
+  #music-player img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: unset !important;
+    max-width: unset !important;
+    height: unset !important;
+    scale: 0.82;
+    transform-origin: top left;
+  }
+}
+
+@media (min-width: 900px) {
+  #music-player {
+    width: clamp(300px, 35vw, 370px);
+  }
+}

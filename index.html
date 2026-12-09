@@ -4,21 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon.ico" />
-
-    <link rel="stylesheet" href="/src/styles/var.css" />
-    <link rel="stylesheet" href="/src/styles/reset.css" />
-    <link rel="stylesheet" href="/src/styles/base.css" />
-    <link rel="stylesheet" href="/src/styles/layout/site-header.css" />
-    <link rel="stylesheet" href="/src/styles/layout/main.css" />
-    <link rel="stylesheet" href="/src/styles/layout/aside.css" />
-    <link rel="stylesheet" href="/src/styles/elements/btn.css" />
-    <link rel="stylesheet" href="/src/styles/typography.css" />
-
     <script type="module" src="/index.js"></script>
+
+    <link rel="stylesheet" href="/src/css/base.css" />
+    <link rel="stylesheet" href="/src/css/typo.css" />
+    <link rel="stylesheet" href="/src/css/btn.css" />
+    <link rel="stylesheet" href="/src/css/header.css" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+
     <title>Zoltan Forrai・gildrom.com</title>
   </head>
   <body>
-    <header id="site-header"></header>
+    <script type="module" src="/src/js/header.js"></script>
+    <site-header></site-header>
     <main>
       <article>
         <h1>Zoltan Forrai</h1>
@@ -38,7 +36,7 @@
           a website. It&rsquo;s an archive for my writing, my art, and other
           crimes. I&rsquo;m certain you&rsquo;ll find something to enjoy. So go
           ahead, read some
-          <a href="/literary/fiction">fiction</a>, or find some
+          <a href="/literary/fiction-poetry">fiction</a>, or find some
           <a href="/beyond/secret">secrets</a>.
         </p>
         <svg class="my-sigil"></svg>
@@ -47,34 +45,30 @@
     <aside class="flap right">
       <img
         class="profile-photo"
-        src="/assets/media/photo/gallery/pfp-1040.jpg"
-        alt="A photo of me from 2022."
+        src="/src/media/img/photo/gallery/pfp-1040.jpg"
+        alt="A photo of me. I have long hair."
         width="400" />
       <div class="aside-box">
         <div class="cta-box">
           <a class="btn" href="/beyond/contact">Send me a Message!</a>
-          <div class="ng" id="newgrounds-webring">
+          <div id="newgrounds-webring">
             <script
               design="minimal"
               src="https://youtherthyf-madehouse.neocities.org/NG-widget/webring.js"></script>
           </div>
         </div>
         <nav class="svg-links">
-          <a
-            class="ng"
-            title="Newgrounds"
-            target="_blank"
-            href="//gildrom.newgrounds.com">
-            <img width="51" src="/assets/media/img/svg/ng_tank.svg" alt="" />
+          <a title="Newgrounds" href="//gildrom.newgrounds.com">
+            <img width="52" src="/src/assets/svg/ng_tank.svg" alt="" />
           </a>
           <a title="Discord" href="//discordapp.com/users/1377278036449296424">
-            <img width="50" src="/assets/media/img/svg/discord.svg" alt="" />
+            <img width="52" src="/src/assets/svg/discord.svg" alt="" />
           </a>
           <a title="GitHub" href="//github.com/zoltan-forrai">
-            <img width="50" src="/assets/media/img/svg/github.svg" alt="" />
+            <img width="50" src="/src/assets/svg/github.svg" alt="" />
           </a>
-          <a title="RSS" target="_blank" href="/rss.xml">
-            <img width="50" src="/assets/media/img/svg/rss.svg" alt="" />
+          <a title="Patreon" target="_blank" href="//patreon.com/cw/Gildrom">
+            <img width="48" src="/src/assets/svg/patreon.svg" alt="" />
           </a>
         </nav>
       </div>
@@ -85,9 +79,9 @@
       if (now.getMonth() + 1 === 10) {
         // For Spooky Month
         const img = document.createElement("img");
-        img.src = "/assets/media/img/decor/october.png";
-        img.alt = "Two pumpkins, one smiling, the other is frowning.";
-        img.width = 300;
+        img.src = "/src/assets/img/october.png";
+        img.alt = "Two pumpkins, one smiling, one frowning.";
+        img.width = 350;
         img.style.cssText =
           "position: absolute; bottom: 0; filter: saturate(0.7)";
         document.querySelector("main").append(img);

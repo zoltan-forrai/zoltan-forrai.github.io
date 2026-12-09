@@ -1,0 +1,76 @@
+/* ===== Details & summary ===== */
+
+details {
+  margin-top: 1.5rem;
+  border: 1px solid
+    light-dark(
+      hsla(from var(--c-g-65) h s l / 0.5),
+      hsla(from var(--c-g-55) h s l / 0.2)
+    );
+  border-radius: 10px;
+  background-color: light-dark(hsla(0, 0%, 0%, 0.05), hsla(0, 0%, 0%, 0.1));
+  box-shadow: 3.5px 3.5px 3px 0 rgba(0, 0, 0, 0.5);
+
+  &:is(#light &) {
+    box-shadow: 2px 2px 2px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  &:has(summary:focus-visible) {
+    border: 1px dashed light-dark(darkorange, orange);
+  }
+}
+
+::details-content {
+  font-size: 1.26rem;
+  text-align: justify;
+}
+
+[open]::details-content {
+  margin: 1rem 1.5rem;
+}
+
+summary:not(.card summary) {
+  padding: 0.35rem 1rem;
+  border-radius: 10px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: light-dark(var(--c-g-65), var(--c-g-55));
+  background-color: light-dark(hsla(0, 0%, 0%, 0.05), hsla(0, 0%, 100%, 0.03));
+  cursor: pointer;
+
+  &:is(.faq-container summary)::before {
+    content: counter(item-counter) ". ";
+    margin-inline: 0.2rem;
+    font-size: 1.1rem;
+  }
+
+  &:is([open] summary) {
+    border-bottom: 1px solid
+      light-dark(
+        hsla(from var(--c-g-65) h s l / 0.5),
+        hsla(from var(--c-g-55) h s l / 0.2)
+      );
+    border-radius: 10px 10px 0 0;
+  }
+
+  &::marker {
+    color: light-dark(var(--c-g-65), var(--c-g-55));
+  }
+
+  &:hover {
+    background-color: light-dark(
+      hsla(0, 0%, 100%, 0.1),
+      hsla(0, 0%, 100%, 0.06)
+    );
+  }
+
+  &:focus-visible {
+    outline: none;
+    background-color: light-dark(hsla(0, 0%, 0%, 0.1), hsla(0, 0%, 100%, 0.05));
+
+    &::marker,
+    &::before {
+      color: light-dark(darkorange, orange);
+    }
+  }
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.ico" />
+    <script type="module" src="/index.js"></script>
+
+    <link rel="stylesheet" href="/src/css/base.css" />
+    <link rel="stylesheet" href="/src/css/typo.css" />
+    <link rel="stylesheet" href="/src/css/header.css" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+
+    <title>Reading Tracker・gildrom.com</title>
+  </head>
+  <body>
+    <script type="module" src="/src/js/header.js"></script>
+    <site-header></site-header>
+    <main>
+      <article>
+        <h1 class="Palatino">Pages Read</h1>
+        <p class="Palatino copy">
+          <i>Aim: 100 pages a day.</i>
+          <strong title="Since 28 Aug 2026">
+            <i>Sum: <span id="num"></span> pages.</i>
+          </strong>
+        </p>
+        <section>
+          <p><b>03 Dec 2026</b><meter value="020"></meter></p>
+          <p><b>26 Nov 2026</b><meter value="023"></meter></p>
+          <p><b>19 Nov 2026</b><meter value="026"></meter></p>
+          <p><b>12 Nov 2026</b><meter value="019"></meter></p>
+          <p><b>05 Nov 2026</b><meter value="020"></meter></p>
+          <p><b>30 Oct 2026</b><meter value="020"></meter></p>
+          <p><b>29 Oct 2026</b><meter value="026"></meter></p>
+          <p><b>28 Oct 2026</b><meter value="020"></meter></p>
+          <p><b>25 Oct 2026</b><meter value="005"></meter></p>
+          <p><b>24 Oct 2026</b><meter value="020"></meter></p>
+          <p><b>23 Oct 2026</b><meter value="060"></meter></p>
+          <p><b>22 Oct 2026</b><meter value="100"></meter></p>
+          <p><b>21 Oct 2026</b><meter value="100"></meter></p>
+          <p><b>20 Oct 2026</b><meter value="060"></meter></p>
+          <p><b>15 Oct 2026</b><meter value="040"></meter></p>
+          <p><b>14 Oct 2026</b><meter value="015"></meter></p>
+          <p><b>08 Oct 2026</b><meter value="015"></meter></p>
+          <p><b>07 Oct 2026</b><meter value="020"></meter></p>
+          <p><b>06 Oct 2026</b><meter value="100"></meter></p>
+          <p><b>05 Oct 2026</b><meter value="035"></meter></p>
+          <p><b>01 Oct 2026</b><meter value="005"></meter></p>
+          <p><b>29 Sep 2026</b><meter value="010"></meter></p>
+          <p><b>28 Sep 2026</b><meter value="030"></meter></p>
+          <p><b>27 Sep 2026</b><meter value="050"></meter></p>
+          <p><b>26 Sep 2026</b><meter value="060"></meter></p>
+          <p><b>24 Sep 2026</b><meter value="034"></meter></p>
+          <p><b>20 Sep 2026</b><meter value="023"></meter></p>
+          <p><b>18 Sep 2026</b><meter value="040"></meter></p>
+          <p><b>16 Sep 2026</b><meter value="100"></meter></p>
+          <p><b>15 Sep 2026</b><meter value="016"></meter></p>
+          <p><b>10 Sep 2026</b><meter value="037"></meter></p>
+          <p><b>09 Sep 2026</b><meter value="055"></meter></p>
+          <p><b>08 Sep 2026</b><meter value="020"></meter></p>
+          <p><b>05 Sep 2026</b><meter value="005"></meter></p>
+          <p><b>04 Sep 2026</b><meter value="005"></meter></p>
+          <p><b>31 Aug 2026</b><meter value="034"></meter></p>
+          <p><b>30 Aug 2026</b><meter value="010"></meter></p>
+          <p><b>29 Aug 2026</b><meter value="050"></meter></p>
+          <p><b>28 Aug 2026</b><meter value="002"></meter></p>
+          <!-- ------------------------------------------ -->
+        </section>
+        <svg class="my-sigil"></svg>
+      </article>
+    </main>
+    <style>
+      h1 {
+        font-size: clamp(2rem, 5vw, 3.7rem);
+      }
+
+      /* Paragraphs outside sections */
+      p:not(section p) {
+        padding-left: 0.5rem;
+      }
+
+      article {
+        b {
+          white-space: nowrap;
+          transform: translateY(1px);
+          font-family: "Palatino";
+        }
+
+        meter {
+          margin-left: 0.75rem;
+          width: 100%;
+        }
+
+        section p {
+          display: flex;
+          padding: 0.5rem 0.75rem 0.5rem 1rem;
+          border: 1px solid transparent;
+          border-radius: 15px;
+          background-color: light-dark(rgba(0 0 0 / 0.1), rgba(0 0 0 / 0.2));
+
+          & + p {
+            margin-top: 0.5rem;
+          }
+
+          &:first-of-type {
+            margin-block: 0.5rem 2rem;
+          }
+
+          &:not(:first-of-type) {
+            b {
+              opacity: 0.8;
+            }
+            meter {
+              opacity: 0.5;
+            }
+          }
+        }
+      }
+
+      .copy {
+        display: flex;
+        justify-content: space-between;
+        margin-block: 0.75rem;
+      }
+    </style>
+    <script>
+      async function setReadingPage() {
+        const meters = document.querySelectorAll("meter");
+        try {
+          let total = 0;
+
+          meters.forEach((meter) => {
+            meter.setAttribute("low", 99);
+            meter.setAttribute("optimum", 100);
+            meter.setAttribute("max", 100);
+
+            meter.setAttribute("title", `${meter.value} / 100`);
+            total += meter.value;
+          });
+
+          document.getElementById("num").textContent = total;
+        } catch (err) {
+          console.error("Failed to load reading page", err);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", setReadingPage);
+    </script>
+  </body>
+</html>

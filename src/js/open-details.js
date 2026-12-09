@@ -1,48 +1,42 @@
-import { getUserPref, resolvePrefValue } from "/src/js/setting.js";
 import { playDetails } from "./audio.js";
 
-const userPref = getUserPref();
-const kbd = resolvePrefValue(userPref.keyboard.key_open);
+const TOGGLE_ALL_KEY = "o";
+const TYPING_TAGS = ["INPUT", "TEXTAREA", "SELECT"];
 
-const allDetails = document.querySelectorAll("details");
+const allDetails = [...document.querySelectorAll("details")];
+const topLevelDetails = allDetails.filter(isTopLevel);
 
-const topLevelDetails = [...allDetails].filter(
-  (detail) => !detail.parentElement.closest("details"),
-);
+function isTopLevel(details) {
+  return !details.parentElement.closest("details");
+}
 
-const isTyping = (target) => {
-  if (!target) return false;
-  const tag = target.tagName;
-  return (
-    tag === "INPUT" ||
-    tag === "TEXTAREA" ||
-    tag === "SELECT" ||
-    target.isContentEditable
-  );
-};
+function isTypingTarget({ tagName, isContentEditable }) {
+  return TYPING_TAGS.includes(tagName) || isContentEditable;
+}
 
-document.addEventListener("keydown", (o) => {
-  if (isTyping(o.target)) return;
-  if (o.key === kbd) {
-    const shouldOpen = topLevelDetails.some((detail) => !detail.open);
+// Opens all top-level sections if any are closed; otherwise closes them all.
+function toggleTopLevelDetails() {
+  const shouldOpen = topLevelDetails.some((details) => !details.open);
+  topLevelDetails.forEach((details) => {
+    details.open = shouldOpen;
+  });
+}
 
-    topLevelDetails.forEach((detail) => {
-      detail.open = shouldOpen;
-    });
-  }
+// Prevents the text selection a double-click would otherwise cause.
+function preventDoubleClickSelection(event) {
+  const isDoubleClick = event.detail > 1;
+  if (isDoubleClick) event.preventDefault();
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== TOGGLE_ALL_KEY || isTypingTarget(event.target)) return;
+  toggleTopLevelDetails();
 });
 
-allDetails.forEach((detail) => {
-  detail.addEventListener("toggle", () => {
-    playDetails(detail.open);
-  });
+allDetails.forEach((details) => {
+  details.addEventListener("toggle", () => playDetails(details.open));
 });
 
-document.querySelectorAll("summary").forEach((el) => {
-  el.addEventListener("mousedown", (e) => {
-    if (e.detail > 1) {
-      // double-click or more
-      e.preventDefault(); // prevents text selection
-    }
-  });
+document.querySelectorAll("summary").forEach((summary) => {
+  summary.addEventListener("mousedown", preventDoubleClickSelection);
 });

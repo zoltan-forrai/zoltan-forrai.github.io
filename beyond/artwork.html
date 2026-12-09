@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.ico" />
+    <script type="module" src="/index.js"></script>
+
+    <link rel="stylesheet" href="/src/css/base.css" />
+    <link rel="stylesheet" href="/src/css/typo.css" />
+    <link rel="stylesheet" href="/src/css/header.css" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+    <link rel="stylesheet" href="/src/css/page/masonry.css" />
+
+    <title>Artwork・gildrom.com</title>
+  </head>
+  <body>
+    <script type="module" src="/src/js/header.js"></script>
+    <site-header></site-header>
+    <main>
+      <div class="info-row">
+        <h1>Artwork Gallery</h1>
+        <p>
+          <span>Nav: <kbd>tab</kbd> <kbd>arrows</kbd> </span>
+          <span>Zoom: <kbd>space</kbd> </span>
+          <span>Close: <kbd>space</kbd> <kbd>escape</kbd> </span>
+          <span>Open Link: <kbd>enter</kbd> </span>
+        </p>
+      </div>
+
+      <section id="gallery" class="masonry mine">
+        <img
+          src="/src/media/img/art/my/009.webp"
+          data-link="//www.newgrounds.com/art/view/gildrom/the-lonely-tower"
+          alt="The Lonely Tower at Night"
+          id="the-lonely-tower" />
+        <img
+          src="/src/media/img/art/my/008.webp"
+          data-link="//www.newgrounds.com/art/view/gildrom/to-pet-a-cat"
+          alt="To Pet a Cat"
+          id="to-pet-a-cat" />
+        <img
+          src="/src/media/img/art/my/007.webp"
+          data-link="//www.newgrounds.com/art/view/gildrom/around-the-corner"
+          alt="Around the Corner"
+          id="around-the-corner" />
+        <img
+          src="/src/media/img/art/my/006.webp"
+          data-link="//www.newgrounds.com/art/view/gildrom/refusing-to-see"
+          alt="Refusing to See"
+          id="refusing-to-see" />
+        <img
+          src="/src/media/img/art/my/005.webp"
+          data-link="//www.newgrounds.com/art/view/gildrom/welcoming-committee"
+          alt="Welcoming Committee"
+          id="welcoming-committee" />
+        <img
+          src="/src/media/img/art/my/004.webp"
+          data-link="//www.newgrounds.com/art/view/gildrom/wings"
+          alt="Punk Wings"
+          id="punk-wings" />
+        <img
+          src="/src/media/img/art/my/003.webp"
+          data-link="//www.newgrounds.com/art/view/gildrom/do-you-accept"
+          alt="Do you Accept?"
+          id="do-you-accept" />
+        <img
+          src="/src/media/img/art/my/002.webp"
+          data-link="//www.newgrounds.com/art/view/gildrom/unguis-the-crawler"
+          alt="Unguis the Crawler"
+          id="unguis-the-crawler" />
+        <img
+          src="/src/media/img/art/my/001.webp"
+          data-link="//www.newgrounds.com/art/view/gildrom/eldritch-creature"
+          alt="Eldritch Creature"
+          id="eldritch-creature" />
+      </section>
+      <svg class="my-sigil"></svg>
+    </main>
+    <script src="/src/js/masonry.js"></script>
+    <script>
+      var masonry = new MiniMasonry({
+        container: ".masonry",
+      });
+
+      var images = document.querySelectorAll(".masonry img");
+      var loaded = 0;
+
+      images.forEach(function (img) {
+        if (img.complete) {
+          loaded++;
+        } else {
+          img.addEventListener("load", onImageLoad);
+          img.addEventListener("error", onImageLoad);
+        }
+      });
+
+      function onImageLoad() {
+        loaded++;
+        masonry.layout();
+      }
+
+      if (loaded === images.length) {
+        masonry.layout();
+      }
+    </script>
+  </body>
+</html>

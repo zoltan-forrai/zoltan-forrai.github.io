@@ -1,5 +1,5 @@
 async function init() {
-  const data = await fetch("/src/json/works.json").then((response) =>
+  const data = await fetch("/interests/library/data.json").then((response) =>
     response.json(),
   );
 

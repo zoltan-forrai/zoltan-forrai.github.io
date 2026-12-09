@@ -1,0 +1,339 @@
+/* ---------- Tokens ---------- */
+:root {
+  --accent: light-dark(orangered, orange);
+  --dim: light-dark(hsl(0, 0%, 50%), hsl(219, 5%, 30%));
+  --ff-serif: "Libre Baskerville", Georgia, serif;
+  --ff-pixel: "Departure Mono";
+}
+
+/* ---------- Base ---------- */
+* {
+  scroll-margin-top: 170px;
+}
+
+form#search-box {
+  padding-inline: 0;
+  margin-top: 0;
+}
+
+h1 {
+  font-family: "Palatino";
+  text-align: center;
+  font-size: clamp(1.4rem, 5.3vw, 2.6rem);
+  margin-bottom: 2rem;
+}
+
+h2 {
+  font-family: var(--ff-serif);
+  font-size: 0.9rem;
+  font-style: italic;
+  font-weight: lighter;
+  margin: 0;
+}
+
+hr {
+  flex: 1;
+  border: none;
+  border-top: 0.5px solid;
+  margin-block: 7.5px;
+  background-color: transparent;
+}
+
+:target h2,
+:target hr {
+  color: var(--accent);
+}
+
+/* ---------- Sticky jump bar ---------- */
+.sticky {
+  position: sticky;
+  top: 85px;
+  z-index: 10;
+  padding-top: 5px;
+  background-color: var(--c-page);
+  box-shadow: 0 0 0 5px var(--c-page);
+}
+
+#jumper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  padding-block: 0 0.125rem;
+  margin-bottom: 55px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  * {
+    user-select: none;
+  }
+
+  a {
+    &:any-link,
+    &:any-link::selection {
+      color: var(--c-blue);
+    }
+
+    &:hover,
+    &:hover::selection {
+      color: hsl(from var(--c-blue) h s calc(l + 10));
+      text-decoration: underline 1px;
+    }
+  }
+}
+
+/* ---------- Sections & entries ---------- */
+section > div {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  line-height: normal;
+  margin: 2.5rem 0 1.25rem;
+}
+
+section > details {
+  margin-bottom: 1rem;
+  border: var(--border-light);
+  border-radius: 5px;
+  background-color: light-dark(var(--c-g-20), hsl(0, 0%, 8%));
+  box-shadow: 3.5px 3.5px 3px rgba(0, 0, 0, 0.5);
+
+  &:is(#light &) {
+    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.3);
+  }
+
+  &:last-of-type {
+    margin-bottom: 40px;
+  }
+
+  &:target {
+    outline: 2px solid var(--accent);
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1rem;
+  }
+}
+
+.top-row {
+  display: block;
+  position: relative;
+  margin-bottom: 0.4rem;
+  padding-right: 20px;
+  font-family: var(--ff-pixel);
+  font-size: 0.9rem;
+  font-weight: normal;
+  letter-spacing: 0.03em;
+  line-height: normal;
+}
+
+.year {
+  color: var(--c-purple-l);
+
+  &::selection {
+    color: currentColor !important;
+  }
+}
+
+.title {
+  margin-bottom: 0.9rem;
+  font-family: var(--ff-serif);
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: lighter;
+  line-height: 1.4;
+}
+
+/* ---------- Tags ---------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-family: var(--ff-pixel);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+/* Shared "pill" look; each variant only sets --tag-color */
+.tags mark,
+.terms span {
+  color: var(--tag-color);
+  background-color: hsl(from var(--tag-color) h s l / 0.1);
+  border: var(--border-light);
+  border-radius: 3px;
+}
+
+.tags mark {
+  padding: 0.2rem 0.6rem;
+
+  &::selection {
+    background: light-dark(
+      hsl(from currentColor h calc(s - 10) calc(l + 30)),
+      hsl(from currentColor h calc(s / 2) calc(l / 2))
+    );
+    color: light-dark(
+      hsl(from currentColor h s calc(l - 10)),
+      hsl(from currentColor h s calc(l + 30))
+    );
+  }
+}
+
+.lang,
+.terms span {
+  --tag-color: hsl(129, 80%, 35%);
+}
+
+.type {
+  --tag-color: hsl(208, 80%, 50%);
+}
+
+.school {
+  --tag-color: hsl(257, 100%, 65%);
+}
+
+.terms {
+  div {
+    display: flex;
+    gap: 10px;
+    padding: 0.9rem 1.4rem;
+  }
+
+  span {
+    padding: 0.25rem 0.65rem;
+    font-family: var(--ff-pixel);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: normal;
+  }
+}
+
+::details-content {
+  font-size: unset;
+  text-align: left;
+}
+
+[open]::details-content {
+  margin: 0;
+}
+
+/* ---------- Entry body (collapsible sections) ---------- */
+.entry-body {
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-top: var(--border-light);
+    background-color: light-dark(hsla(0, 0%, 100%, 0.9), hsla(0, 0%, 0%, 0.25));
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition:
+      background 0.1s ease,
+      color 0.1s ease;
+  }
+
+  details:not([open]):last-of-type summary {
+    border-radius: 0 0 5px 5px;
+  }
+
+  details[open] > summary {
+    border-bottom: var(--border-light);
+  }
+
+  details div {
+    padding: 1rem;
+
+    p {
+      font-size: 1.1rem;
+    }
+  }
+}
+
+summary i {
+  font-family: var(--ff-mono);
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 1;
+  transition: transform 0.2s ease;
+  user-select: none;
+}
+
+details[open] > summary i {
+  transform: rotate(45deg);
+}
+
+/* ---------- Connections ---------- */
+.con-det {
+  padding: 0.5rem 1rem 0.25rem;
+  font-family: var(--ff-pixel);
+  font-size: 0.8rem;
+}
+
+details.connection div {
+  padding: 0.25rem 1rem 0.5rem;
+}
+
+.connection div a {
+  display: block;
+  font-family: var(--ff-pixel);
+  font-size: 0.9rem;
+  line-height: 1.5;
+
+  &::before,
+  &::after {
+    color: var(--dim);
+  }
+
+  &::before {
+    content: "- [[";
+    margin-right: -1ch;
+  }
+
+  &::after {
+    content: "]]";
+    margin-left: -1ch;
+  }
+
+  &:hover {
+    text-decoration: none !important;
+
+    > span {
+      text-decoration: 1px underline var(--dim) !important;
+    }
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 770px) {
+  #jumper a {
+    max-width: min-content;
+  }
+}
+
+@media (max-width: 500px) {
+  #jumper {
+    flex-wrap: wrap;
+
+    a {
+      max-width: max-content;
+      line-height: 2;
+    }
+  }
+
+  .tags mark {
+    text-wrap: stable;
+  }
+}

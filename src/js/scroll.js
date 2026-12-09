@@ -1,274 +1,135 @@
-console.log("scroll loaded");
+(() => {
+  const el = document.querySelector("tbody");
+  const custom =
+    el &&
+    /auto|scroll/.test(getComputedStyle(el).overflowY) &&
+    el.scrollHeight > el.clientHeight;
+  const scroller = custom ? el : window;
 
-class CustomScrollbar {
-  constructor(scrollSelector = "tbody") {
-    this.scrollSelector = scrollSelector;
+  const isMobile =
+    matchMedia("(pointer: coarse)").matches ||
+    ("ontouchstart" in window && innerWidth <= 820);
 
-    this.usingCustomEl = false;
-    this.scrollEl = window;
-
-    this.isDragging = false;
-    this.dragStartY = 0;
-    this.dragStartTop = 0;
-
-    this.ticking = false;
-
-    this.isMobile = this._detectMobile();
-
-    this.onScroll = this.onScroll.bind(this);
-    this.onResize = this.onResize.bind(this);
-    this.onTrackMouseEnter = this.onTrackMouseEnter.bind(this);
-    this.onTrackMouseLeave = this.onTrackMouseLeave.bind(this);
-    this.onTrackMouseDown = this.onTrackMouseDown.bind(this);
-    this.onWindowMouseMove = this.onWindowMouseMove.bind(this);
-    this.onWindowMouseUp = this.onWindowMouseUp.bind(this);
-    this.updateFill = this.updateFill.bind(this);
-
-    this._resolveScrollTarget();
-    this._buildDom();
-    this._injectStyles();
-    this._bindEvents();
-
-    this.updateFill();
-  }
-
-  _detectMobile() {
-    const coarsePointer =
-      window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-    const touchCapable =
-      "ontouchstart" in window || navigator.maxTouchPoints > 0;
-    const narrowViewport = window.innerWidth <= 820;
-    return coarsePointer || (touchCapable && narrowViewport);
-  }
-
-  _resolveScrollTarget() {
-    const candidate = document.querySelector(this.scrollSelector);
-    this.usingCustomEl = this._isScrollable(candidate);
-    this.scrollEl = this.usingCustomEl ? candidate : window;
-  }
-
-  _isScrollable(el) {
-    if (!el) return false;
-    const overflowY = getComputedStyle(el).overflowY;
-    const scrollable = overflowY === "auto" || overflowY === "scroll";
-    return scrollable && el.scrollHeight > el.clientHeight;
-  }
-
-  _buildDom() {
-    this.track = document.createElement("div");
-    this.track.id = "custom-scroll-track";
-
-    this.fill = document.createElement("div");
-    this.fill.id = "custom-scroll-fill";
-
-    this.track.appendChild(this.fill);
-    document.body.appendChild(this.track);
-
-    if (this.isMobile) {
-      this.track.classList.add("mobile");
+  // --- DOM + styles ---
+  const style = document.createElement("style");
+  style.textContent = `
+    #custom-scroll-track {
+      position: fixed; top: 0; right: 1px;
+      width: 4px; height: 100%;
+      padding-left: 14px; box-sizing: content-box;
+      z-index: 9; cursor: grab;
+      transition: width 0.15s ease-out;
     }
-  }
+    body.light #custom-scroll-track { background: var(--c-canvas-bg); }
+    #custom-scroll-track.mobile { cursor: default; pointer-events: none; }
+    #custom-scroll-track:hover,
+    #custom-scroll-track.dragging { width: 6px; }
+    #custom-scroll-track.dragging { cursor: grabbing; }
 
-  _injectStyles() {
-    const style = document.createElement("style");
-    style.textContent = `
-      #custom-scroll-track {
-        position: fixed;
-        top: 0;
-        right: 1px;
-        width: 4px;
-        height: 100%;
-        padding-left: 14px;
-        box-sizing: content-box;
-        background: rgba(0, 0, 0, 0.0);
-        z-index: 9;
-        cursor: grab;
-        transition: width 0.15s ease-out;
-      }
-      
-      body.light #custom-scroll-track {
-        background: var(--c-canvas-bg);
-      }
+    body.custom-scroll-dragging,
+    body.custom-scroll-dragging * { cursor: grabbing !important; }
 
-      #custom-scroll-track.mobile {
-        cursor: default;
-        pointer-events: none;
-      }
-
-      #custom-scroll-track:hover,
-      #custom-scroll-track.dragging {
-        width: 6px;
-      }
-
-      #custom-scroll-track.dragging {
-        cursor: grabbing;
-      }
-
-      html:has(body.custom-scroll-dragging),
-      body.custom-scroll-dragging,
-      body.custom-scroll-dragging * {
-        cursor: grabbing !important;
-      }
-
-      #custom-scroll-fill {
-        width: 100%;
-        height: 0%;
-        border-radius: 0px 0px 20px 20px;
-        transition: height 0.1s ease-out, transform 0.15s ease-out;
-
-        background: linear-gradient(
-          to bottom,
-          light-dark(
-            var(--c-g-45),
-            hsla(from var(--c-purple) h s calc(l - 10))
-          ),
-          light-dark(
-            var(--c-g-45),
-            hsla(from var(--c-purple) h s l)),
-          light-dark(
-            hsla(from var(--c-g-45) h s 15%),
-            hsla(from var(--c-purple) h s calc(l + 30)))
-        );
-      
-      }
-
-      #custom-scroll-fill.dragging {
-        transition: none;
-      }
-
-      #custom-scroll-fill.peek {
-        height: 40px;
-        transform: translateY(0px);
-      }
-    `;
-    document.head.appendChild(style);
-  }
-
-  _bindEvents() {
-    this.scrollEl.addEventListener("scroll", this.onScroll, { passive: true });
-    window.addEventListener("resize", this.onResize);
-    window.addEventListener("load", this.updateFill);
-
-    if (this.usingCustomEl && window.ResizeObserver) {
-      this.resizeObserver = new ResizeObserver(this.onScroll);
-      this.resizeObserver.observe(this.scrollEl);
+    #custom-scroll-fill {
+      width: 100%; height: 0%;
+      border-radius: 0 0 20px 20px;
+      transition: height 0.1s ease-out;
+      background: linear-gradient(
+        to bottom,
+        light-dark(var(--c-g-45), hsla(from var(--c-purple) h s calc(l - 10))),
+        light-dark(var(--c-g-45), hsla(from var(--c-purple) h s l)),
+        light-dark(hsla(from var(--c-g-45) h s 15%), hsla(from var(--c-purple) h s calc(l + 30)))
+      );
     }
+    #custom-scroll-fill.dragging { transition: none; }
+    #custom-scroll-fill.peek { height: 40px; }
+  `;
+  document.head.appendChild(style);
 
-    if (this.isMobile) {
-      // Visual only on mobile: no hover peek, no drag handlers at all.
-      return;
-    }
+  const track = document.createElement("div");
+  track.id = "custom-scroll-track";
+  track.classList.toggle("mobile", isMobile);
+  track.innerHTML = `<div id="custom-scroll-fill"></div>`;
+  document.body.appendChild(track);
+  const fill = track.firstElementChild;
 
-    this.track.addEventListener("mouseenter", this.onTrackMouseEnter);
-    this.track.addEventListener("mouseleave", this.onTrackMouseLeave);
-    this.track.addEventListener("mousedown", this.onTrackMouseDown);
-
-    window.addEventListener("mousemove", this.onWindowMouseMove);
-    window.addEventListener("mouseup", this.onWindowMouseUp);
-  }
-
-  getScrollMetrics() {
-    if (this.usingCustomEl) {
-      return {
-        top: this.scrollEl.scrollTop,
-        max: this.scrollEl.scrollHeight - this.scrollEl.clientHeight,
+  // --- scroll helpers ---
+  const getMetrics = () =>
+    custom ?
+      { top: el.scrollTop, max: el.scrollHeight - el.clientHeight }
+    : {
+        top: scrollY,
+        max: document.documentElement.scrollHeight - innerHeight,
       };
+
+  const setTop = (y) => (custom ? (el.scrollTop = y) : scrollTo(0, y));
+
+  const updateFill = () => {
+    if (fill.classList.contains("peek")) return;
+    const { top, max } = getMetrics();
+    fill.style.height = (max > 0 ? (top / max) * 100 : 0) + "%";
+  };
+
+  // --- fill follows scroll ---
+  scroller.addEventListener(
+    "scroll",
+    () => {
+      fill.classList.remove("peek");
+      updateFill();
+    },
+    { passive: true },
+  );
+  addEventListener("resize", updateFill);
+  addEventListener("load", updateFill);
+  updateFill();
+
+  if (isMobile) return; // visual only on mobile
+
+  // --- hover peek ---
+  let dragging = false;
+  let startY = 0;
+  let startTop = 0;
+
+  track.addEventListener("mouseenter", () => {
+    const { top, max } = getMetrics();
+    if (max > 0 && top <= 0) {
+      fill.classList.add("peek");
+      fill.style.height = "";
     }
-    return {
-      top: window.scrollY || document.documentElement.scrollTop,
-      max: document.documentElement.scrollHeight - window.innerHeight,
-    };
-  }
+  });
 
-  setScrollTop(value) {
-    if (this.usingCustomEl) {
-      this.scrollEl.scrollTop = value;
-    } else {
-      window.scrollTo(0, value);
-    }
-  }
+  track.addEventListener("mouseleave", () => {
+    if (dragging) return;
+    fill.classList.remove("peek");
+    updateFill();
+  });
 
-  updateFill() {
-    if (this.fill.classList.contains("peek")) {
-      this.ticking = false;
-      return;
-    }
-    const { top, max } = this.getScrollMetrics();
-    const percent = max > 0 ? (top / max) * 100 : 0;
-    this.fill.style.height = percent + "%";
-    this.ticking = false;
-  }
+  // --- drag ---
+  const setDragging = (on) => {
+    dragging = on;
+    fill.classList.toggle("dragging", on);
+    track.classList.toggle("dragging", on);
+    document.body.classList.toggle("custom-scroll-dragging", on);
+  };
 
-  requestFillUpdate() {
-    if (!this.ticking) {
-      requestAnimationFrame(this.updateFill);
-      this.ticking = true;
-    }
-  }
-
-  onScroll() {
-    if (this.fill.classList.contains("peek")) {
-      this.fill.classList.remove("peek");
-    }
-    this.requestFillUpdate();
-  }
-
-  onResize() {
-    this.requestFillUpdate();
-  }
-
-  onTrackMouseEnter() {
-    const { top, max } = this.getScrollMetrics();
-    if (max <= 0) return;
-    if (top <= 0) {
-      this.fill.classList.add("peek");
-      this.fill.style.height = ""; // let the .peek CSS height take over
-    }
-  }
-
-  onTrackMouseLeave() {
-    if (this.isDragging) return;
-    this.fill.classList.remove("peek");
-    this.updateFill();
-  }
-
-  onTrackMouseDown(e) {
-    const { max } = this.getScrollMetrics();
+  track.addEventListener("mousedown", (e) => {
+    const { max } = getMetrics();
     if (max <= 0) return;
 
-    this.isDragging = true;
-    this.dragStartY = e.clientY;
+    setDragging(true);
+    fill.classList.remove("peek");
 
-    this.fill.classList.add("dragging");
-    this.fill.classList.remove("peek");
-    this.track.classList.add("dragging");
-    document.body.classList.add("custom-scroll-dragging");
-
-    const rect = this.track.getBoundingClientRect();
-    const clickPercent = (e.clientY - rect.top) / rect.height;
-    const target = clickPercent * max;
-    this.setScrollTop(target);
-    this.dragStartTop = target;
-
+    const rect = track.getBoundingClientRect();
+    startY = e.clientY;
+    startTop = ((e.clientY - rect.top) / rect.height) * max;
+    setTop(startTop);
     e.preventDefault();
-  }
+  });
 
-  onWindowMouseMove(e) {
-    if (!this.isDragging) return;
-    const { max } = this.getScrollMetrics();
-    const trackHeight = this.track.clientHeight;
-    const deltaY = e.clientY - this.dragStartY;
-    const deltaScroll = (deltaY / trackHeight) * max;
-    this.setScrollTop(this.dragStartTop + deltaScroll);
-  }
+  addEventListener("mousemove", (e) => {
+    if (!dragging) return;
+    const { max } = getMetrics();
+    setTop(startTop + ((e.clientY - startY) / track.clientHeight) * max);
+  });
 
-  onWindowMouseUp() {
-    if (!this.isDragging) return;
-    this.isDragging = false;
-    this.fill.classList.remove("dragging");
-    this.track.classList.remove("dragging");
-    document.body.classList.remove("custom-scroll-dragging");
-  }
-}
-
-new CustomScrollbar("tbody");
+  addEventListener("mouseup", () => dragging && setDragging(false));
+})();

@@ -1,0 +1,703 @@
+:root {
+  /* COLOR */
+  /* Raw scale, defined once (light-mode values) */
+  --g-90: hsl(210, 6%, 7%);
+  --g-85: hsl(220, 5%, 9%);
+  --g-80: hsl(220, 5%, 12%);
+  --g-75: hsl(218, 8%, 16%);
+  --g-70: hsl(218, 8%, 20%);
+  --g-65: hsl(221, 8%, 30%);
+  --g-60: hsl(221, 8%, 40%);
+  --g-55: hsl(219, 10%, 50%);
+  --g-50: hsl(219, 10%, 60%);
+  --g-45: hsl(219, 20%, 70%);
+  --g-40: hsl(219, 20%, 80%);
+  --g-35: hsl(220, 29%, 85%);
+  --g-30: hsl(220, 29%, 90%);
+  --g-25: hsl(225, 40%, 93%);
+  --g-20: hsl(225, 40%, 96%);
+  --g-15: hsl(225, 40%, 97%);
+  --g-10: hsl(225, 40%, 98%);
+
+  /* Themed tokens: light uses the step, dark uses its mirror (100 - n) */
+  --c-g-90: light-dark(var(--g-90), var(--g-10));
+  --c-g-85: light-dark(var(--g-85), var(--g-15));
+  --c-g-80: light-dark(var(--g-80), var(--g-20));
+  --c-g-75: light-dark(var(--g-75), var(--g-25));
+  --c-g-70: light-dark(var(--g-70), var(--g-30));
+  --c-g-65: light-dark(var(--g-65), var(--g-35));
+  --c-g-60: light-dark(var(--g-60), var(--g-40));
+  --c-g-55: light-dark(var(--g-55), var(--g-45));
+  --c-g-50: light-dark(var(--g-50), var(--g-50));
+  --c-g-45: light-dark(var(--g-45), var(--g-55));
+  --c-g-40: light-dark(var(--g-40), var(--g-60));
+  --c-g-35: light-dark(var(--g-35), var(--g-65));
+  --c-g-30: light-dark(var(--g-30), var(--g-70));
+  --c-g-25: light-dark(var(--g-25), var(--g-75));
+  --c-g-20: light-dark(var(--g-20), var(--g-80));
+  --c-g-15: light-dark(var(--g-15), var(--g-85));
+  --c-g-10: light-dark(var(--g-10), var(--g-90));
+
+  /* Costum Colors */
+  --c-background: light-dark(var(--c-g-35), black);
+  --c-page: light-dark(var(--c-g-30), hsl(0, 0%, 9%));
+  --c-text: light-dark(hsl(0, 0%, 6%), var(--c-g-60));
+
+  --c-blue: light-dark(hsl(220, 100%, 40%), hsl(210, 100%, 55%));
+  --c-purple: light-dark(hsl(270, 80%, 40%), hsl(270, 80%, 20%));
+  --c-purple-l: light-dark(BlueViolet, slateblue);
+
+  --border-light: 1px solid
+    light-dark(hsla(0, 0%, 20%, 0.3), hsla(0, 0%, 100%, 0.2));
+
+  --border-light-b: 1px solid
+    light-dark(hsla(0, 0%, 20%, 0.6), hsla(0, 0%, 100%, 0.3));
+}
+
+/* -------------------------------------------------------------------------- */
+
+*:not(meter, progress) /* RESET */ {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  background-color: transparent;
+  border: none;
+  box-sizing: border-box;
+  hyphens: auto;
+  line-height: 1;
+  margin: 0;
+  overflow-wrap: break-word;
+  padding: 0;
+  scrollbar-width: none;
+  text-decoration: none;
+  float: none;
+  user-select: none;
+  overscroll-behavior-block: contain;
+}
+
+/* View Transition : Light-Dark switch */
+@media (min-width: 700px) {
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition {
+      user-select: none;
+      -moz-user-select: none;
+    }
+
+    ::view-transition-old(root) {
+      animation-delay: 500ms;
+    }
+
+    ::view-transition-new(root) {
+      animation: circle-in 800ms;
+    }
+
+    @keyframes circle-in {
+      from {
+        clip-path: circle(0% at 97.7% 2.5%);
+      }
+      to {
+        clip-path: circle(150% at 97.7% 2.5%);
+      }
+    }
+  }
+}
+
+:focus-visible {
+  outline: 2.5px solid light-dark(darkorange, orange);
+}
+
+::selection {
+  background: light-dark(hsl(120, 80%, 70%), hsl(120, 80%, 10%));
+  color: light-dark(hsl(120, 80%, 20%), hsl(120, 80%, 50%));
+}
+
+html {
+  color-scheme: dark;
+  font-family: "Cochin LT Std";
+  background-color: var(--c-background);
+  color: var(--c-text);
+
+  &#light /* set light theme */ {
+    color-scheme: light;
+  }
+}
+
+body {
+  margin: 56px 7px 5px 5px;
+  /* the header + margin top and bottom */
+  min-height: calc(100vh - 61px);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  caret-color: light-dark(darkorange, orange);
+}
+
+img {
+  font-family: "Courier New", Courier, monospace;
+  color: light-dark(var(--c-text), white);
+}
+
+.my-sigil {
+  display: block;
+  margin: 2.5rem auto;
+}
+
+div#newgrounds-webring {
+  margin-inline: auto;
+  scale: 0.9;
+  margin-top: 0.5rem;
+
+  > img {
+    display: none;
+  }
+
+  div.footer {
+    background: transparent !important;
+
+    img {
+      filter: drop-shadow(1px 0px 0.5px rgba(0, 0, 0, 0.5))
+        drop-shadow(0px 1px 0.5px rgba(0, 0, 0, 0.5))
+        drop-shadow(-1px 0px 0.5px rgba(0, 0, 0, 0.5))
+        drop-shadow(0px -1px 0.5px rgba(0, 0, 0, 0.5));
+    }
+  }
+}
+
+@media (min-width: 700px) {
+  body {
+    margin: 86px 7px 5px 5px;
+    min-height: calc(100vh - 91px);
+  }
+  .btn,
+  button:not(.header-menu button, #btn-theme, [type="submit"], [type="url"]) {
+    padding: 1.1rem 1rem 0.9rem 1rem !important;
+  }
+}
+
+@media (min-width: 900px) {
+  body {
+    flex-direction: row;
+  }
+}
+
+/* MACFIX */
+@supports (-webkit-font-smoothing: auto) or (-moz-osx-font-smoothing: auto) {
+  .site-title {
+    transform: translateY(2px);
+  }
+}
+
+@media (min-width: 700px) {
+  @supports (-webkit-font-smoothing: auto) or (-moz-osx-font-smoothing: auto) {
+    .site-title {
+      transform: translateY(4px);
+    }
+
+    .drop-down-title span {
+      transform: translateY(2px);
+    }
+  }
+}
+
+/* ========================================================================== */
+/* FONTS */
+
+
+@font-face {
+  font-family: "Alagard";
+  src:
+    url("/src/assets/fonts/alagard/Alagard.woff2") format("woff2"),
+    url("/src/assets/fonts/alagard/Alagard.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alagard";
+  src:
+    url("/src/assets/fonts/alagard/Alagard_1.woff2") format("woff2"),
+    url("/src/assets/fonts/alagard/Alagard_1.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cochin LT Std";
+  src:
+    url("/src/assets/fonts/cochin/CochinLTStd-Bold.woff2") format("woff2"),
+    url("/src/assets/fonts/cochin/CochinLTStd-Bold.woff") format("woff");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cochin LT Std";
+  src:
+    url("/src/assets/fonts/cochin/CochinLTStd-Bold_1.woff2") format("woff2"),
+    url("/src/assets/fonts/cochin/CochinLTStd-Bold_1.woff") format("woff");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cochin LT Std";
+  src:
+    url("/src/assets/fonts/cochin/CochinLTStd-BoldItalic.woff2") format("woff2"),
+    url("/src/assets/fonts/cochin/CochinLTStd-BoldItalic.woff") format("woff");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cochin LT Std";
+  src:
+    url("/src/assets/fonts/cochin/CochinLTStd-BoldItalic_1.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/cochin/CochinLTStd-BoldItalic_1.woff") format("woff");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cochin LT Std";
+  src:
+    url("/src/assets/fonts/cochin/CochinLTStd-Italic.woff2") format("woff2"),
+    url("/src/assets/fonts/cochin/CochinLTStd-Italic.woff") format("woff");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cochin LT Std";
+  src:
+    url("/src/assets/fonts/cochin/CochinLTStd-Italic_1.woff2") format("woff2"),
+    url("/src/assets/fonts/cochin/CochinLTStd-Italic_1.woff") format("woff");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cochin LT Std";
+  src:
+    url("/src/assets/fonts/cochin/CochinLTStd.woff2") format("woff2"),
+    url("/src/assets/fonts/cochin/CochinLTStd.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cochin LT Std";
+  src:
+    url("/src/assets/fonts/cochin/CochinLTStd_1.woff2") format("woff2"),
+    url("/src/assets/fonts/cochin/CochinLTStd_1.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Departure Mono";
+  src:
+    url("/src/assets/fonts/departuremono/DepartureMono-Regular.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/departuremono/DepartureMono-Regular.woff")
+      format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Departure Mono";
+  src:
+    url("/src/assets/fonts/departuremono/DepartureMono-Regular_1.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/departuremono/DepartureMono-Regular_1.woff")
+      format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Departure Mono";
+  src:
+    url("/src/assets/fonts/departuremono/DepartureMono-Regular_2.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/departuremono/DepartureMono-Regular_2.woff")
+      format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-Bold.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-Bold.woff")
+      format("woff");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-BoldItalic.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-BoldItalic.woff")
+      format("woff");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-ExtraBold.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-ExtraBold.woff")
+      format("woff");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-ExtraBoldItalic.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-ExtraBoldItalic.woff")
+      format("woff");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-ExtraLight.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-ExtraLight.woff")
+      format("woff");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-ExtraLightItalic.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-ExtraLightItalic.woff")
+      format("woff");
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-Italic.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-Italic.woff")
+      format("woff");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-Light.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-Light.woff")
+      format("woff");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-LightItalic.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-LightItalic.woff")
+      format("woff");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-Medium.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-Medium.woff")
+      format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-MediumItalic.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-MediumItalic.woff")
+      format("woff");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-Regular.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-Regular.woff")
+      format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-SemiBold.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-SemiBold.woff")
+      format("woff");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-SemiBoldItalic.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-SemiBoldItalic.woff")
+      format("woff");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-Thin.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-Thin.woff")
+      format("woff");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src:
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-ThinItalic.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/jetbrainsmono/JetBrainsMono-ThinItalic.woff")
+      format("woff");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JohnDoe";
+  src:
+    url("/src/assets/fonts/johndoe/JohnDoe.woff2") format("woff2"),
+    url("/src/assets/fonts/johndoe/JohnDoe.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AT Kyrios Display";
+  src:
+    url("/src/assets/fonts/kyrios/ATKyriosDisplay-Regular.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/kyrios/ATKyriosDisplay-Regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AT Kyrios Standard";
+  src:
+    url("/src/assets/fonts/kyrios/ATKyriosStandard-Regular.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/kyrios/ATKyriosStandard-Regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AT Kyrios Text";
+  src:
+    url("/src/assets/fonts/kyrios/ATKyriosText-Regular.woff2") format("woff2"),
+    url("/src/assets/fonts/kyrios/ATKyriosText-Regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Luminari";
+  src:
+    url("/src/assets/fonts/luminari/Luminari-Regular.woff2") format("woff2"),
+    url("/src/assets/fonts/luminari/Luminari-Regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newgrounds Font";
+  src:
+    url("/src/assets/fonts/newgrounds/NewgroundsFontRegular.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/newgrounds/NewgroundsFontRegular.woff")
+      format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Special Elite";
+  src:
+    url("/src/assets/fonts/specialelite/SpecialElite-Regular.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/specialelite/SpecialElite-Regular.woff")
+      format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Trattatello";
+  src:
+    url("/src/assets/fonts/trattatello/Trattatello.woff2") format("woff2"),
+    url("/src/assets/fonts/trattatello/Trattatello.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UnifrakturCook";
+  src:
+    url("/src/assets/fonts/unifrakturcook/UnifrakturCook-Light.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/unifrakturcook/UnifrakturCook-Light.woff")
+      format("woff");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UnifrakturCook";
+  src:
+    url("/src/assets/fonts/unifrakturcook/UnifrakturCook.woff2") format("woff2"),
+    url("/src/assets/fonts/unifrakturcook/UnifrakturCook.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src:
+    url("/src/assets/fonts/helvetica/Helvetica.woff2") format("woff2"),
+    url("/src/assets/fonts/helvetica/Helvetica.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src:
+    url("/src/assets/fonts/helvetica/Helvetica-Bold.woff2") format("woff2"),
+    url("/src/assets/fonts/helvetica/Helvetica-Bold.woff") format("woff");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src:
+    url("/src/assets/fonts/helvetica/Helvetica-Oblique.woff2") format("woff2"),
+    url("/src/assets/fonts/helvetica/Helvetica-Oblique.woff") format("woff");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src:
+    url("/src/assets/fonts/helvetica/Helvetica-BoldOblique.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/helvetica/Helvetica-BoldOblique.woff") format("woff");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src:
+    url("/src/assets/fonts/helvetica/Helvetica-Light.woff2") format("woff2"),
+    url("/src/assets/fonts/helvetica/Helvetica-Light.woff") format("woff");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src:
+    url("/src/assets/fonts/helvetica/Helvetica-LightOblique.woff2")
+      format("woff2"),
+    url("/src/assets/fonts/helvetica/Helvetica-LightOblique.woff")
+      format("woff");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
