@@ -1,0 +1,46 @@
+* {
+  text-align: justify;
+}
+
+ul {
+  padding-left: 1.5rem;
+}
+
+ul ul {
+  padding-left: 0.75rem;
+  margin-left: 0.3rem;
+  margin-bottom: 0;
+}
+
+li::marker {
+  content: "" !important;
+}
+
+details > ul {
+  border-left: 0.5px solid light-dark(var(--c-g-60), var(--c-g-50));
+  padding-left: 1.8rem;
+}
+
+details,
+summary {
+  line-height: 1.5;
+}
+
+summary {
+  &:hover {
+    filter: brightness(1.2);
+  }
+
+  &::marker {
+    content: "+ ";
+    font-family: "JetBrains Mono";
+    color: light-dark(var(--c-g-65), var(--c-g-55));
+    font-weight:lighter;
+
+    font-size: 1rem;
+  }
+
+  &:is(:open &)::marker {
+    content: "– ";
+  }
+}

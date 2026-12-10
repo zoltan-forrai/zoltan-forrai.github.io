@@ -6,6 +6,8 @@ const TYPING_TAGS = ["INPUT", "TEXTAREA", "SELECT"];
 const allDetails = [...document.querySelectorAll("details")];
 const topLevelDetails = allDetails.filter(isTopLevel);
 
+let soundFrame = null;
+
 function isTopLevel(details) {
   return !details.parentElement.closest("details");
 }
@@ -22,6 +24,15 @@ function toggleTopLevelDetails() {
   });
 }
 
+// Plays the sound once per frame, even if many details toggle at the same time.
+function playDetailsOnce(isOpen) {
+  if (soundFrame !== null) cancelAnimationFrame(soundFrame);
+  soundFrame = requestAnimationFrame(() => {
+    soundFrame = null;
+    playDetails(isOpen);
+  });
+}
+
 // Prevents the text selection a double-click would otherwise cause.
 function preventDoubleClickSelection(event) {
   const isDoubleClick = event.detail > 1;
@@ -34,7 +45,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 allDetails.forEach((details) => {
-  details.addEventListener("toggle", () => playDetails(details.open));
+  details.addEventListener("toggle", () => playDetailsOnce(details.open));
 });
 
 document.querySelectorAll("summary").forEach((summary) => {

@@ -1,3 +1,6 @@
+import { isMuted, playPop, playMuteClick } from "./audio.js";
+
+
 function toggleTheme() {
   playPop(true);
 
