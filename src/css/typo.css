@@ -101,10 +101,14 @@ article {
 
 footer {
   font-family: "Special Elite";
-  font-size: 1rem;
+  font-size: 1.1rem;
   text-align: center;
   color: light-dark(var(--c-g-65), var(--c-g-50));
+  margin: 5rem auto 0rem auto;
+  padding: 0.5rem;
+  max-width: 70ch;
 }
+
 
 hr {
   margin-block: 1rem;

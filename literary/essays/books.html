@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.ico" />
+    <script type="module" src="/index.js"></script>
+
+    <link rel="stylesheet" href="/src/css/base.css" />
+    <link rel="stylesheet" href="/src/css/typo.css" />
+    <link rel="stylesheet" href="/src/css/header.css" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+    <link rel="stylesheet" href="/src/css/essay.css" />
+
+    <title>Books I Own・Page Not Found</title>
+  </head>
+  <body>
+    <script type="module" src="/src/js/header.js"></script>
+    <site-header></site-header>
+    <main>
+      <article>
+        <h1>The Books I Own</h1>
+        <table>
+          <thead>
+            <tr>
+              <th>R</th>
+              <th>Title</th>
+              <th>Author</th>
+              <th>L</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="no"></td>
+              <td>The Beacon Handbook (1987)</td>
+              <td>Robert Perrin</td>
+              <td>🇬🇧</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+      <footer>
+        <nav class="svg-links">
+          <a title="Newgrounds" href="//gildrom.newgrounds.com">
+            <img width="52" src="/src/assets/svg/ng_tank.svg" alt="" />
+          </a>
+          <a title="Discord" href="//discordapp.com/users/1377278036449296424">
+            <img width="52" src="/src/assets/svg/discord.svg" alt="" />
+          </a>
+          <a title="GitHub" href="//github.com/zoltan-forrai">
+            <img width="50" src="/src/assets/svg/github.svg" alt="" />
+          </a>
+          <a title="Patreon" target="_blank" href="//patreon.com/cw/Gildrom">
+            <img width="48" src="/src/assets/svg/patreon.svg" alt="" />
+          </a>
+        </nav>
+      </footer>
+    </main>
+    <script>
+      const table = document.querySelector("table");
+      const tbody = table.tBodies[0];
+      const headers = Array.from(table.querySelectorAll("thead th"));
+      const originalRows = Array.from(tbody.rows); // remembers the "normal" order
+
+      let sortCol = null; // no column sorted initially
+      let sortDir = "none"; // "asc" | "desc" | "none"
+
+      // Add the arrow span to every header
+      const indicators = headers.map((th) => {
+        const span = document.createElement("span");
+        span.className = "sort-indicator";
+        span.textContent = "▼";
+        span.style.visibility = "hidden";
+        th.appendChild(span);
+        return span;
+      });
+
+      function getValue(row, col) {
+        const cell = row.cells[col];
+        if (col === 0) {
+          // Read column: sort by class
+          if (cell.classList.contains("yes")) return "yes";
+          if (cell.classList.contains("no")) return "no";
+          return "";
+        }
+        return cell.textContent.trim();
+      }
+
+      function render() {
+        const rows = [...originalRows];
+
+        if (sortDir !== "none") {
+          rows.sort((a, b) => {
+            const result = getValue(a, sortCol).localeCompare(
+              getValue(b, sortCol),
+              undefined,
+              { numeric: true, sensitivity: "base" },
+            );
+            return sortDir === "asc" ? result : -result;
+          });
+        }
+
+        rows.forEach((row) => tbody.appendChild(row)); // re-appending moves existing rows
+
+        indicators.forEach((span, i) => {
+          const active = i === sortCol && sortDir !== "none";
+          span.style.visibility = active ? "visible" : "hidden";
+          span.textContent = sortDir === "desc" ? "▲" : "▼";
+        });
+      }
+
+      headers.forEach((th, i) => {
+        th.addEventListener("click", () => {
+          if (sortCol !== i) {
+            sortCol = i;
+            sortDir = "asc";
+          } else {
+            sortDir =
+              sortDir === "asc" ? "desc"
+              : sortDir === "desc" ? "none"
+              : "asc";
+          }
+          render();
+        });
+      });
+    </script>
+  </body>
+</html>

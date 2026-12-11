@@ -124,7 +124,7 @@ article {
   padding: 1rem min(12px, 4%);
   padding-top: 0;
   text-align: justify;
-  font-family: serif;
+  font-family: "serif";
 }
 
 h1 {
@@ -282,7 +282,6 @@ figcaption {
 
   * {
     color: var(--c-text) !important;
-
   }
 }
 
@@ -421,9 +420,6 @@ html:not(#light) img.dark {
   scale: 0.75;
   margin-inline: auto;
   margin-top: 1rem;
-
-  transform: translateX(-8px);
-
 }
 
 .svg-links a img {

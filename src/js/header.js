@@ -29,6 +29,12 @@ function handleNavKeys(e) {
   const menu = focused.closest(".drop-down-title");
   if (!menu) return;
 
+  // Escape: clear focus from the menu
+  if (e.key === "Escape") {
+    focused.blur();
+    return;
+  }
+
   const allMenus = Array.from(document.querySelectorAll(".drop-down-title"));
   const menuLinks = Array.from(menu.querySelectorAll("a"));
   const menuPosition = allMenus.indexOf(menu);
