@@ -7,7 +7,7 @@ main {
   overflow: hidden;
 }
 
-form {
+form#search-box {
   margin-bottom: 0.5rem;
   display: flex;
   gap: 0.75rem;
@@ -196,9 +196,13 @@ td {
   padding: 0.3rem 1rem 0.125rem 1rem;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 10vw;
   user-select: text;
   line-height: 1.3rem;
+}
+
+:is(th, td):nth-of-type(2),
+:is(th, td):nth-of-type(3) {
+  width: 20vw !important;
 }
 
 :is(th, td):nth-of-type(4) {
