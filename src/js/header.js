@@ -1,18 +1,29 @@
 import { isMuted, playMuteClick, playPop } from "./audio.js";
 
+const menuKeys = {
+  p: "icon-personal",
+  l: "icon-literary",
+  i: "icon-interests",
+  b: "icon-beyond",
+};
+
 function handleNavKeys(e) {
   if (e.ctrlKey || e.metaKey) return;
   if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
 
   const key = e.key.toLowerCase();
 
-  if (key === "p")
-    document.getElementById("icon-personal").parentElement.focus();
-  if (key === "l")
-    document.getElementById("icon-literary").parentElement.focus();
-  if (key === "i")
-    document.getElementById("icon-interests").parentElement.focus();
-  if (key === "b") document.getElementById("icon-beyond").parentElement.focus();
+  // Menu jump keys: focus the menu, or blur if already inside it
+  if (menuKeys[key]) {
+    const target = document.getElementById(menuKeys[key]).parentElement;
+    if (target.contains(document.activeElement)) {
+      document.activeElement.blur();
+    } else {
+      target.focus();
+    }
+    e.preventDefault();
+    return;
+  }
 
   const focused = document.activeElement;
   const menu = focused.closest(".drop-down-title");
@@ -23,6 +34,9 @@ function handleNavKeys(e) {
   const menuPosition = allMenus.indexOf(menu);
   const linkPosition = menuLinks.indexOf(focused); // -1 means the menu title itself
 
+  const goDown = e.key === "ArrowDown" || key === "j";
+  const goUp = e.key === "ArrowUp" || key === "k";
+
   if (e.key === "ArrowRight" && menuPosition < allMenus.length - 1) {
     allMenus[menuPosition + 1].focus();
   }
@@ -31,11 +45,11 @@ function handleNavKeys(e) {
     allMenus[menuPosition - 1].focus();
   }
 
-  if (e.key === "ArrowDown" && linkPosition < menuLinks.length - 1) {
+  if (goDown && linkPosition < menuLinks.length - 1) {
     menuLinks[linkPosition + 1].focus();
   }
 
-  if (e.key === "ArrowUp") {
+  if (goUp) {
     if (linkPosition === 0) {
       menu.focus();
     } else if (linkPosition > 0) {
@@ -43,7 +57,7 @@ function handleNavKeys(e) {
     }
   }
 
-  if (e.key.startsWith("Arrow")) e.preventDefault();
+  if (e.key.startsWith("Arrow") || goDown || goUp) e.preventDefault();
 }
 
 class SiteHeader extends HTMLElement {
@@ -91,11 +105,11 @@ class SiteHeader extends HTMLElement {
                 <li><a href="/interests/library/">Library</a></li>
                 <li><a href="/interests/theory/">Theory</a></li>
                 <li><a href="/interests/trivium/">Trivium</a></li>
-                </ul>
-                </li>
-                <li tabindex="0" class="drop-down-title">
-                <span id="icon-beyond">Beyond</span>
-                <ul class="drop-down-menu">
+              </ul>
+            </li>
+            <li tabindex="0" class="drop-down-title">
+              <span id="icon-beyond">Beyond</span>
+              <ul class="drop-down-menu">
                 <!---->
                 <li><a href="/beyond/artwork">Artwork</a></li>
                 <li><a href="/beyond/contact">Contact</a></li>
@@ -112,4 +126,3 @@ class SiteHeader extends HTMLElement {
   }
 }
 customElements.define("site-header", SiteHeader);
-

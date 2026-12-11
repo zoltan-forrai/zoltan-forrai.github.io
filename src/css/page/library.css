@@ -108,7 +108,7 @@ tbody tr {
 tbody {
   display: block;
   overflow-y: auto;
-  height: calc(100% - 0px);
+  height: calc(100% - 9px);
   padding-bottom: 1.75rem;
 }
 
