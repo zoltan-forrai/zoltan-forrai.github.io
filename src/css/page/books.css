@@ -63,16 +63,6 @@ td.yes {
   }
 }
 
-.svg-links {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  width: 60%;
-  scale: 0.75;
-  margin-inline: auto;
-  margin-top: 1rem;
-}
-
 th {
   cursor: pointer;
   user-select: none;

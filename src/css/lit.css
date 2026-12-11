@@ -228,13 +228,13 @@ footer {
     light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.5));
   margin: 5rem auto 0rem auto;
   padding: 0.5rem;
-  max-width: 70ch;
+  max-width: 60ch;
 }
 
 footer p {
   text-align: center;
   margin: 0.5rem 0;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
 }
 
 footer a {
