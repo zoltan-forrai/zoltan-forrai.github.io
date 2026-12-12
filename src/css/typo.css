@@ -72,7 +72,7 @@ article a:not(#deck a),
 }
 
 /* External-link icon */
-article a:not(#deck a)[target="_blank"] {
+article a:not(#deck a, .svg-links a)[target="_blank"] {
   &::after {
     content: "";
     display: inline-block;
