@@ -7,7 +7,7 @@
       "status": "reading",
       "rating": 4,
       "year": "750 bc",
-      "a": "//youtube.com/playlist?list=PLLLiEya-Q4RQA30xrrRGUFV5Ja0dvVPIx"
+      "a": "//archive.org/details/iliad-by-homer-audiobook"
     },
     {
       "title": "Odyssey",
@@ -16,7 +16,7 @@
       "status": "reading",
       "rating": 0,
       "year": "750 bc",
-      "a": "//youtube.com/playlist?list=PLLLiEya-Q4RQNzXFxxRXvN4rFMAWBSXQO"
+      "a": "//archive.org/details/odyssey-by-homer-audiobook"
     },
     {
       "title": "The Old & New Testament (Oxford Annotated, 5th ed.)",
@@ -55,12 +55,10 @@
       "a": "https://standardebooks.org/ebooks/dashiell-hammett/the-maltese-falcon"
     },
 
-
     {
       "READ LINE": "==========================================================="
     },
 
-    
     {
       "title": "Tragedies",
       "authors": ["Aeschylus"],
@@ -250,7 +248,7 @@
       "status": "",
       "rating": 0
     },
-   
+
     {
       "title": "The Enneads",
       "authors": ["Plotinus"],

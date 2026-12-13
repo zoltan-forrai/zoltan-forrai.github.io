@@ -1,6 +1,5 @@
 import { isMuted, playPop, playMuteClick } from "./audio.js";
 
-
 function toggleTheme() {
   playPop(true);
 
@@ -43,6 +42,9 @@ function toggleAudio() {
 
 class HeaderMenu extends HTMLElement {
   connectedCallback() {
+    // Guard against re-running if the element is moved in the DOM
+    if (this.querySelector(":scope > menu.header-menu")) return;
+
     const hasBurger = this.hasAttribute("burger");
 
     const burgerButton = `
@@ -67,10 +69,16 @@ class HeaderMenu extends HTMLElement {
         ${hasBurger ? burgerButton : ""}
       </menu>`;
 
-    this.replaceWith(template.content);
+    const menu = template.content.firstElementChild;
 
-    const audioBtn = document.querySelector('[data-action="audio"]');
-    const themeBtn = document.querySelector('[data-action="theme"]');
+    // Move any existing content so it becomes the first sibling(s) of the buttons
+    menu.prepend(...this.childNodes);
+
+    // Menu becomes the last child of <header-menu>
+    this.append(menu);
+
+    const audioBtn = menu.querySelector('[data-action="audio"]');
+    const themeBtn = menu.querySelector('[data-action="theme"]');
 
     applyAudio(isMuted());
 
@@ -79,7 +87,7 @@ class HeaderMenu extends HTMLElement {
 
     // Burger: only exists when the menu is part of the site header
     if (hasBurger) {
-      document
+      menu
         .querySelector('[data-action="burger"]')
         .addEventListener("click", toggleNav);
     }
