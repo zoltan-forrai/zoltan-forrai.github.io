@@ -205,22 +205,67 @@
       const input = document.getElementById("video-url-input");
       const error = document.getElementById("prompt-error");
 
-      function extractVideoId(url) {
-        const match = url && url.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);
-        return match ? match[1] : null;
+      const VIDEO_ID_RE = /^[\w-]{11}$/;
+      const LIST_ID_RE = /^[\w-]+$/;
+
+      // Returns { videoId, listId } (either may be null), or null if the
+      // input isn't a usable YouTube video or playlist link.
+      function parseYouTubeUrl(raw) {
+        let url;
+        try {
+          url = new URL(raw);
+        } catch {
+          return null;
+        }
+
+        const host = url.hostname.replace(/^(www|m|music)\./, "");
+        const isShortLink = host === "youtu.be";
+        const isYouTube =
+          host === "youtube.com" || host === "youtube-nocookie.com";
+        if (!isShortLink && !isYouTube) return null;
+
+        let videoId = null;
+
+        if (isShortLink) {
+          videoId = url.pathname.split("/")[1];
+        } else if (url.pathname === "/watch") {
+          videoId = url.searchParams.get("v");
+        } else {
+          const match = url.pathname.match(
+            /^\/(?:embed|shorts|live|v)\/([\w-]+)/,
+          );
+          // "videoseries" is 11 characters, so it must not be mistaken for an ID
+          if (match && match[1] !== "videoseries") videoId = match[1];
+        }
+
+        if (!videoId || !VIDEO_ID_RE.test(videoId)) videoId = null;
+
+        let listId = url.searchParams.get("list");
+        if (!listId || !LIST_ID_RE.test(listId)) listId = null;
+
+        if (!videoId && !listId) return null;
+        return { videoId, listId };
+      }
+
+      function buildEmbedUrl({ videoId, listId }) {
+        const path = videoId ?? "videoseries";
+        const params = new URLSearchParams();
+        if (listId) params.set("list", listId);
+        const query = params.toString();
+        return `https://www.youtube-nocookie.com/embed/${path}${query ? `?${query}` : ""}`;
       }
 
       form.addEventListener("submit", (event) => {
         event.preventDefault();
-        const videoId = extractVideoId(input.value.trim());
+        const parsed = parseYouTubeUrl(input.value.trim());
 
-        if (!videoId) {
+        if (!parsed) {
           error.hidden = false;
           return;
         }
 
         error.hidden = true;
-        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}`;
+        iframe.src = buildEmbedUrl(parsed);
         iframe.hidden = false;
         overlay.hidden = true;
       });
