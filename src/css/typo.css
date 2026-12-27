@@ -109,7 +109,6 @@ footer {
   max-width: 70ch;
 }
 
-
 hr {
   margin-block: 1rem;
   border-top: 1px solid light-dark(var(--c-g-65), var(--c-g-50));
@@ -135,6 +134,9 @@ h1 {
 
   &.small-h1 {
     font-size: clamp(2rem, 5vw, 3.34rem);
+  }
+  &.smaller-h1 {
+    font-size: clamp(1.5rem, 5vw, 2rem);
   }
 }
 

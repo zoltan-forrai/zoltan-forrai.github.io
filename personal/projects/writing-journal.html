@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.ico" />
+    <script type="module" src="/index.js"></script>
+
+    <link rel="stylesheet" href="/src/css/base.css" />
+    <link rel="stylesheet" href="/src/css/typo.css" />
+    <link rel="stylesheet" href="/src/css/header.css" />
+    <link rel="stylesheet" href="/src/css/main.css" />
+    <link rel="stylesheet" href="/src/css/details.css" />
+    <link rel="stylesheet" href="/src/css/page/tracker.css" />
+
+    <title>Writing Journal・gildrom.com</title>
+  </head>
+  <body>
+    <script type="module" src="/src/js/header.js"></script>
+    <site-header></site-header>
+    <main>
+      <article id="calendars"></article>
+      <article class="writing-journal">
+        <h1 class="center smaller-h1 Palatino">Reading & Writing Journal</h1>
+        <!-- --------------------------------------------------------------- -->
+        <!-- <details id="" data-writing="0000" data-reading="000">
+          <summary></summary>
+          <p></p>
+        </details> -->
+        <!-- --------------------------------------------------------------- -->
+        <details id="2026-12-27" data-writing="0000" data-reading="000">
+          <summary>What is this journal?</summary>
+          <p>
+            Why can&rsquo;t I bring myself to work? I want to write. Why
+            can&rsquo;t I? What is stopping me? I should just <b>start</b>!
+          </p>
+          <ul>
+            <li>Finish reading the Iliad</li>
+            <li>
+              Finish writing
+              <a href="/literary/fiction/roseate-affaire">Roseate Affaire</a>
+            </li>
+            <li>Figure out my writing schedule</li>
+          </ul>
+        </details>
+        <!-- --------------------------------------------------------------- -->
+        <svg class="my-sigil"></svg>
+      </article>
+    </main>
+    <script module src="/src/js/journal.js"></script>
+    <script>
+      let detail = document.querySelector("details");
+      detail.open = true;
+    </script>
+  </body>
+</html>

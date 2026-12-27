@@ -1,0 +1,515 @@
+main {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  height: calc(100vh - 91px);
+  min-height: 0;
+  overflow: hidden;
+  user-select: text;
+  box-sizing: border-box;
+}
+
+main > article {
+  flex: 0 0 50%;
+  min-width: 0;
+  min-height: 0;
+  padding-inline: 2rem;
+}
+
+#calendars > p {
+  margin-bottom: 2.5rem;
+  text-align: justify;
+}
+
+.writing-journal {
+  flex: 0 0 50%;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.writing-journal {
+  summary {
+    padding: 0.5rem 1rem 0.4rem 1rem !important;
+    display: flex;
+    justify-content: space-between;
+    font-weight: normal !important;
+
+    span {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1.25rem !important;
+      word-spacing: -0.2em;
+      -webkit-text-stroke-width: 0.5px;
+    }
+
+    time {
+      font-size: 1.1rem;
+      font-family: "Departure Mono";
+    }
+  }
+
+  .meters {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid hsla(from var(--c-text) h s l / 0.5);
+  }
+
+  .meters p {
+    display: flex;
+
+    & + p {
+      margin-top: 0.5rem;
+    }
+  }
+
+  .meters span {
+    white-space: nowrap;
+    font-family: "JetBrains Mono";
+    font-size: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  meter {
+    margin-left: 0.75rem;
+    width: 100%;
+  }
+
+  .meter-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+
+  .meter-label::before {
+    content: "";
+    flex: none;
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+  }
+
+  .meter-label.writing::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z'/%3E%3C/svg%3E");
+  }
+
+  .meter-label.reading::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20'/%3E%3C/svg%3E");
+  }
+
+  details > p {
+    text-align: left;
+    line-height: 1.25;
+    font-size: 1.1rem;
+    font-family: "Courier New", Courier, monospace;
+    margin-block: 1rem 0.75rem;
+
+
+    & + p {
+      margin-top: 0.5rem;
+    }
+  }
+
+  details ul {
+    padding-left: 0;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 1.1rem;
+
+    li {
+      --box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='16' height='16' x='3' y='3' rx='2'/%3E%3C/svg%3E");
+      --box-checked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='16' height='16' x='4' y='4' rx='2'/%3E%3Cpath d='m16 9.25-5.5 5.5L8 12.25'/%3E%3C/svg%3E");
+
+      list-style: none;
+      position: relative;
+      padding-left: 1.25em;
+      line-height: 1.5;
+
+      &::marker {
+        content: "";
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 1em;
+        height: 1em;
+        top: calc(0.5em / 2);
+        background-color: currentColor;
+        mask: var(--icon, var(--box)) center / contain no-repeat;
+      }
+
+      &.✓ {
+        --icon: var(--box-checked);
+      }
+    }
+  }
+}
+
+/* Colours: one ramp per meter. Level 4 is "goal met", level 5 the brightest. */
+
+.heatmap.reading {
+  --l1: light-dark(hsl(220, 100%, 90%), hsl(210, 60%, 20%));
+  --l2: light-dark(hsl(220, 100%, 75%), hsl(210, 75%, 30%));
+  --l3: light-dark(hsl(220, 100%, 60%), hsl(210, 85%, 40%));
+  --l4: light-dark(hsl(220, 100%, 50%), hsl(210, 90%, 48%));
+  --l5: light-dark(hsl(220, 100%, 40%), hsl(210, 100%, 55%));
+}
+
+.heatmap.writing {
+  --l1: light-dark(hsl(271, 76%, 90%), hsl(248, 53%, 20%));
+  --l2: light-dark(hsl(271, 76%, 75%), hsl(248, 53%, 30%));
+  --l3: light-dark(hsl(271, 76%, 60%), hsl(248, 53%, 40%));
+  --l4: light-dark(hsl(271, 76%, 50%), hsl(248, 53%, 48%));
+  --l5: light-dark(BlueViolet, slateblue);
+}
+
+.heatmap {
+  --future: light-dark(hsla(0, 0%, 0%, 0.2), rgb(255 255 255 / 0.14));
+  --none: light-dark(hsla(0, 0%, 0%, 0.075), #262626);
+  --zero: light-dark(hsla(0, 0%, 0%, 0.1), #3a3a3a);
+  margin-bottom: 2rem;
+}
+
+/* Each class sets one custom property; cells fill with it, swatches paint it */
+
+.missing {
+  --c: var(--none);
+}
+
+.level-0 {
+  --c: var(--zero);
+}
+
+.level-1 {
+  --c: var(--l1);
+}
+
+.level-2 {
+  --c: var(--l2);
+}
+
+.level-3 {
+  --c: var(--l3);
+}
+
+.level-4 {
+  --c: var(--l4);
+}
+
+.level-5 {
+  --c: var(--l5);
+}
+
+/* Header: year controls and the hover readout */
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-block-end: 1.2rem;
+}
+
+.calendar-nav {
+  display: flex;
+  align-items: baseline;
+  gap: 0.125rem;
+}
+
+.calendar-nav button.calendar-step {
+  padding: 0;
+}
+
+.calendar-step,
+.calendar-year {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border-radius: 6px;
+}
+
+.calendar-step {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  font-size: 1.6em;
+  color: light-dark(#444, #dedede);
+  opacity: 0.9;
+  cursor: pointer;
+  margin-inline: 0.5rem;
+}
+
+.calendar-year {
+  appearance: none;
+  font-weight: 500;
+}
+
+.calendar-step:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.calendar-step:disabled {
+  opacity: 0.45;
+  cursor: default;
+  background: transparent;
+}
+
+.calendar-readout {
+  margin: 0;
+  font-size: 1rem;
+  color: light-dark(#404040, #dedede);
+  opacity: 1;
+  text-align: end;
+  font-family: "JetBrains Mono";
+}
+
+/* Heatmaps */
+
+/* The script no longer sets these inline, so this is the layout in effect.
+   It replaces the old grid, which the inline flex styles were overriding. */
+.heatmap-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-block: 0.5rem 0.25rem;
+}
+
+.heatmap-title {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 500;
+}
+
+.heatmap-stat {
+  margin: 0;
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+
+.cell {
+  fill: var(--c);
+  stroke: none;
+  filter: drop-shadow(
+    1px 1px 0px light-dark(hsla(0, 0%, 0%, 0), hsla(0, 0%, 0%, 0.3))
+  );
+}
+
+.cell.future {
+  fill: hsla(from var(--none) h s l / 0.025);
+  stroke: var(--future);
+}
+
+.heatmap a {
+  cursor: pointer;
+}
+
+.heatmap a:focus {
+  outline: none;
+}
+
+.cell:not(.future):hover,
+.heatmap a:focus-visible .cell,
+.cell.selected {
+  stroke: var(--c-text);
+  stroke-width: 1;
+}
+
+/* Optional: mark the entry the URL points at */
+
+.writing-journal details:target {
+  outline: 2px solid color-mix(in srgb, currentColor 35%, transparent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.heatmap-graph svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Custom scrollbar (previously injected from the script) */
+
+#custom-scroll-track {
+  position: fixed;
+  top: 0;
+  right: 1px;
+  width: 4px;
+  height: 100%;
+  padding-left: 14px;
+  box-sizing: content-box;
+  z-index: 9;
+  cursor: grab;
+  transition: width 0.15s ease-out;
+}
+
+body.light #custom-scroll-track {
+  background: var(--c-canvas-bg);
+}
+
+#custom-scroll-track.mobile {
+  cursor: default;
+  pointer-events: none;
+}
+
+#custom-scroll-track:hover,
+#custom-scroll-track.dragging {
+  width: 6px;
+}
+
+#custom-scroll-track.dragging {
+  cursor: grabbing;
+}
+
+body.custom-scroll-dragging,
+body.custom-scroll-dragging * {
+  cursor: grabbing !important;
+}
+
+#custom-scroll-fill {
+  width: 100%;
+  height: 0%;
+  border-radius: 0 0 20px 20px;
+  transition: height 0.1s ease-out;
+  background: linear-gradient(
+    to bottom,
+    light-dark(var(--c-g-45), hsla(from var(--c-purple) h s calc(l - 10))),
+    light-dark(var(--c-g-45), hsla(from var(--c-purple) h s l)),
+    light-dark(
+      hsla(from var(--c-g-45) h s 15%),
+      hsla(from var(--c-purple) h s calc(l + 30))
+    )
+  );
+}
+
+#custom-scroll-fill.dragging {
+  transition: none;
+}
+
+#custom-scroll-fill.peek {
+  height: 40px;
+}
+
+@media (max-width: 768px) {
+  main {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    height: calc(100dvh - 91px);
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  main > article {
+    flex: 0 0 auto;
+    width: 100%;
+    padding-inline: 1rem;
+    min-height: 0;
+  }
+
+  .writing-journal {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    overflow-y: visible;
+    overscroll-behavior: auto;
+  }
+
+  .writing-journal summary {
+    padding: 0.5rem 0.25rem 0.4rem !important;
+  }
+
+  .writing-journal summary span {
+    font-size: 1.1rem !important;
+  }
+
+  .writing-journal summary time {
+    font-size: 0.95rem;
+  }
+
+  .writing-journal .meters {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .writing-journal .meters span {
+    font-size: 0.95rem;
+  }
+
+  .writing-journal details p {
+    font-size: 1rem;
+  }
+
+  .heatmap {
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+  }
+
+  .heatmap-title {
+    font-size: 0.95rem;
+  }
+
+  .heatmap-stat {
+    font-size: 0.75rem;
+  }
+
+  .heatmap-graph {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .heatmap-graph svg {
+    min-width: 320px;
+  }
+
+  .calendar-header {
+    gap: 0.5rem;
+    margin-block-end: 0.8rem;
+  }
+
+  .calendar-readout {
+    font-size: 0.85rem;
+  }
+
+  .calendar-step {
+    min-width: 1.75rem;
+    font-size: 1.4em;
+  }
+}
+
+@media (max-width: 480px) {
+  main > article {
+    padding-inline: 0.75rem;
+  }
+
+  .writing-journal summary span {
+    font-size: 1rem !important;
+  }
+
+  .writing-journal summary time {
+    font-size: 0.85rem;
+  }
+
+  .writing-journal .meters span {
+    font-size: 0.85rem;
+  }
+
+  .calendar-header {
+    align-items: flex-start;
+  }
+}
