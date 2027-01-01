@@ -43,3 +43,9 @@ if (document.querySelector(".literature")) {
 if (document.querySelector("header-menu")) {
   await import("/src/js/menu.js");
 }
+
+if (window.self !== window.top) {
+  document.documentElement.classList.add("in-iframe");
+}
+
+

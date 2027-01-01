@@ -59,7 +59,7 @@
   a[href$="/trivium/"]::before {
     mask-image: url("/src/assets/svg/icons/icon-puzzle.svg");
   }
-  
+
   a[href$="/artwork"]::before {
     mask-image: url("/src/assets/svg/icons/icon-palette.svg");
   }
@@ -481,3 +481,4 @@ body:has(#site-header nav:not(nav.closed)) {
     transform: translateY(-3px);
   }
 }
+

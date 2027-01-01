@@ -50,11 +50,7 @@ main > article {
     }
   }
 
-  .meters {
-    margin-bottom: 1rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid hsla(from var(--c-text) h s l / 0.5);
-  }
+  
 
   .meters p {
     display: flex;

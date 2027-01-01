@@ -8,6 +8,12 @@
     background-size: 170%;
     background-position: 91% 82%;
   }
+  #writing-journal{
+    background-image: url("/src/assets/img/covers/bookshelf.webp");
+  }
+  #colophon{
+    background-image: url("/src/assets/img/covers/bs2.webp");
+  }
 }
 
 /* -------------------------------------------------------------------------- */
